@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bruce Willis Juma - CV Website</title>
+</head>
+<body bgcolor="#f5f5f5" text="#333">
+
+    <!-- Navigation Menu -->
+    <nav>
+        <table width="100%" bgcolor="#333">
+            <tr>
+                <td><a href="#home" style="color: white; padding: 10px;">Home</a></td>
+                <td><a href="#experience" style="color: white; padding: 10px;">Personal Experience</a></td>
+                <td><a href="#contacts" style="color: white; padding: 10px;">Contacts</a></td>
+            </tr>
+        </table>
+        <br>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+       
+        <img src="bruce.jpg" alt="My Photo" align="left" hspace="20" vspace="10">
+        
+  
+        <br clear="all">
+        <hr>
+
+        <!-- About Me Content -->
+        <h1>Bruce Willis Juma</h1>
+        <h3>Course: Software Engineering</h3>
+        
+        <p>
+            <strong>Background:</strong><br>
+            I am a dedicated and passionate individual with a strong interest in technology and problem-solving. 
+            My journey into the tech world began with a curiosity for how systems work, which led me to pursue 
+            a course in Software Engineering. I have developed a solid foundation in programming logic, 
+            web development, and database management.
+        </p>
+        
+        <br>
+
+        <p>
+            <strong>Plans After The Course:</strong><br>
+            Upon completing my course in Software Engineering, I plan to specialize in Full Stack Web Development. 
+            My goal is to secure a position in a reputable tech company where I can apply my skills to build 
+            innovative solutions. Eventually, I aspire to start my own tech startup focused on creating 
+            educational software for underprivileged communities.
+        </p>
+        
+        <br><br>
+    </section>
+
+    <!-- Personal Experience Page (CV Table) -->
+    <section id="experience">
+        <h2>Personal Experience (CV)</h2>
+        
+      
+        <table border="2" bordercolor="green" width="100%" cellspacing="0" cellpadding="10">
+            
+            
+            <tr bgcolor="lightblue">
+                <th width="20%">Date</th>
+                <th width="40%">Institutions Attended</th>
+                <th width="40%">Awards Given</th>
+            </tr>
+            
+            <tr>
+                <td>2019 - 2023</td>
+                <td>Ambira High School</td>
+                <td>Certificate of Secondary Education</td>
+            </tr>
+            
+            <tr>
+                <td>2023 - 2024</td>
+                <td>City Computer Techs</td>
+                <td>Certificate in Basic Computer Education</td>
+            </tr>
+            
+            <tr>
+                <td>2024 - Present</td>
+                <td>Kisii University</td>
+                <td>Dean's List Award (2024)</td>
+            </tr>
+            
+            <tr>
+                <td>2025</td>
+                <td>Global Hackathon</td>
+                <td>Best Innovative Solution</td>
+            </tr>
+            
+        </table>
+        
+        <br><br>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts">
+        <h2>My Contacts</h2>
+        
+        <table>
+            <tr>
+                <td><strong>Phone:</strong></td>
+                <td>+254 95279462</td>
+            </tr>
+            <tr>
+                <td><strong>Location:</strong></td>
+                <td>Kisii, Kenya</td>
+            </tr>
+            <tr>
+                <td><strong>Email:</strong></td>
+                <td>brucewily05@gmail.com</td>
+            </tr>
+        </table>
+
+        <br>
+
+        
+        <p>
+            <a href="mailto:brucewily05@gmail.com">Email me</a>
+        </p>
+
+        
+        <hr>
+    </section>
+
+  <section id="Hobbies">
+    <h3>My hobbies</h3>
+<p>
+  
+    My hobbies revolve around computers and general technology, which inspire my daily activities and learning at Kisii University. 
+    I enjoy programming innovative software applications, exploring new tech gadgets, and learning about advanced computer systems and networking. 
+    Spending time on tech projects allows me to enhance my problem-solving skills and creativity in developing unique solutions for various challenges. 
+    I also love reading tech magazines, attending workshops, and participating in online forums discussing the latest advancements in technology worldwide. 
+    My passion for tech drives me to experiment with hardware components, build custom computers, and develop mobile applications for practical uses. 
+    Engaging in these hobbies has significanly improved my technical expertise and prepared me for a successful career in the tech industry with endless opportunities every single day.
+</p>
+
+</body>
+</html># Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
